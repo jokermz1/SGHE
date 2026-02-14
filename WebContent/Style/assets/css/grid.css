@@ -1,0 +1,31 @@
+.container{
+		width: 70%;
+		padding: 10px;
+		margin: 60px auto;
+		background: transparent;
+		display: flex;
+		flex-direction: row;
+		justify-content: center;
+	}
+
+	.box{
+		width: 250px;
+		height: 300px;
+		background: transparent;
+	    margin: 0px 10px;
+	    transition: 1s;
+    	border-radius: 8px;
+    	text-align: center;
+	}
+	.foto{
+		width: 250px;
+		height: 250px;
+		border-radius: 10px;
+	}
+
+	.box:hover{
+		transform: scale(1.3);
+		background: transparent;
+		z-index: 2;
+		box-shadow: 2px 2px 2px #000;
+	}

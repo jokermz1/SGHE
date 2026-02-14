@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="text/javascript" src="https://unpkg.com/jspdf@1.5.3/dist/jspdf.min.js"></script>
+    <script type="text/javascript" src="./pdf.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="icon" type="image/png" href="../Style/assets/img/farmacia.png">
+    <link rel="stylesheet" href="../style.css">
+
+    <!-- bootstrap  -->
+    <link rel="stylesheet" href="./bootstrap.min.css">
+    <script src="./bootstrap.min.js"></script>
+
+    <title>ATT1</title>
+</head>
+<body>
+<div class="container">
+  <div class="row">
+    <form action="/SGHE/MaternidadeDash/atestados/at.jsp" method="post" class="row g-3" name="myForm">
+      <div class="atestado-title text-center text-uppercase">Atestado Medico</div>
+      <div class="col-md-6">
+        <label for="input" class="form-label">Nome do Paciente</label>
+        <input name="name" type="text" class="form-control" id="input-nameP" required>
+      </div>
+
+      <div class="col-md-6">
+        <label for="input" class="form-label">Intervenção cirúrgica / está em tratamento de:</label>
+        <input name="treatment" type="text" class="form-control" id="input-treatment" required>
+      </div>
+
+      <div class="col-md-6">
+        <label for="input" class="form-label">Motivo da doença / Efermidade</label>
+        <input name="desease" type="text" class="form-control" id="input-disease" required>
+      </div>
+
+      <div class="col-md-6">
+        <label for="inputAddress2" class="form-label">Período de Acompanhamento</label>
+        <input name="timeCourse" type="text" class="form-control" id="input-time-course" placeholder="Numero de dias (3 dias)" required>
+      </div>
+
+      <div class="col-md-6">
+        <label for="input" class="form-label">A partir de:</label>
+        <input name="time" type="date" class="form-control" id="input-time" required>
+      </div>
+
+      <div class="col-md-6">
+        <label for="exampleDataList" class="form-label">Será Acompanhado(a) por:</label>
+      <input name="companionType" class="form-control" list="input-companion-type" id="companion-type" placeholder="Selecionar...">
+      <datalist id="input-companion-type">
+        <option value="Pai">
+        <option value="Mãe">
+        <option value="Irmã">
+        <option value="Filho(a)">
+        <option value="Esposo(a)">
+        <option value="Tio(a)">
+      </datalist>
+      </div>
+
+      <div class="col-md-6">
+        <label for="input" class="form-label">Nome do Acompanhante(a)</label>
+        <input name="companionName" type="text" class="form-control" id="input-companion-name" required>
+      </div>
+
+      <div class="col-md-4">
+        <label for="inputCity" class="form-label">Cidade</label>
+        <input name="city" class="form-control" list="input-city" id="city" placeholder="Selecionar...">
+      <datalist id="input-city">
+        <option value="Barué">
+        <option value="Chicamba">
+        <option value="Gôndola">
+        <option value="Machaze">
+        <option value="Manica">
+        <option value="Catandica">
+        <option value="Vanduzi">
+      </datalist> 
+      </div>
+
+      <div class="col-md-2">
+        <label for="input" class="form-label">Data</label>
+        <input name="date" type="date" class="form-control" id="input-date" required>
+      </div>
+
+      <div class="doc-info text-center text-uppercase">Informações do Medico</div>
+      <div class="col-md-6">
+        <label for="input" class="form-label">Nome do Medico</label>
+        <input name="docName" type="text" class="form-control" id="input-doc-name" required>
+      </div>
+
+      <div class="col-md-3">
+        <label for="input" class="form-label">Contacto 1</label>
+        <input name="number1" type="number" class="small-input form-control" id="input-number1" pattern="[0-9]">
+      </div>
+
+      <div class="col-md-3">
+        <label for="input" class="form-label">Contacto 2 (Opcional)</label>
+        <input name="number2" type="number" class="small-input form-control" id="input-number2" pattern="[0-9]">
+      </div>
+
+      <div class="col-md-6">
+        <label for="input" class="form-label">Especialidade</label>
+      <input name="docSpecialty" class="form-control" list="input-doc-specialty" id="doc-specialty" placeholder="Selecionar...">
+      <datalist id="input-doc-specialty">
+        <option value="Cirurgião">
+        <option value="Ginecologista">
+        <option value="Médico geral">
+        <option value="Ortopedista">
+        <option value="Parteiro">
+        <option value="Psicólogo">
+      </datalist>
+      </div>
+
+      <div class="col-md-3">
+        <label for="input" class="form-label">Unidade de Atendimento</label>
+    <input name="serviceUnit" class="form-control" list="input-service-unit" id="service-unit" placeholder="Selecionar...">
+      <datalist id="input-service-unit">
+        <option value="Bloco operatório">
+        <option value="Fisioterapia">
+        <option value="Maternidade">
+        <option value="Oftalmologista">
+        <option value="Pediatria">
+        <option value="Radiografia">
+      </datalist>      
+      </div>
+
+      <div class="col-md-3">
+        <label for="input" class="form-label">Endereço</label>
+        <input name="street" type="text" class="form-control" id="input-street" required>
+      </div>
+      <div class="col-12">
+        <button onclick="javascript:creatPdfFile()" type="submit" class="btn btn-primary">Imprimir</button>
+      </div>
+    </form>
+  </div>
+</div>
+ <a href="/login/grid/grid.html"><button class="btn btn-primary">Voltar</button></a>
+</body>
+
+</html>

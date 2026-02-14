@@ -1,0 +1,23 @@
+.small-input{
+    -moz-appearance: textfield;
+}
+
+.small-input::-webkit-inner-spin-button {
+			display: none;
+		}
+
+.small-input::-webkit-outer-spin-button, .small-input::-webkit-inner-spin-button {
+			-webkit-appearance: none;
+			margin: 0;
+		
+}
+.container{
+	border-radius: 8px;
+	width: 600px;
+	height: 400px;
+}
+body {
+	background: url("/login/atestados/c.png");	
+	font-weight: bold;
+	trans
+}
